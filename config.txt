@@ -1,0 +1,70 @@
+syntax on
+set nu
+set tabstop=4
+set shiftwidth=4
+set background=dark
+set nowrap
+set linebreak
+nnoremap <F3> :set number!<CR>
+nnoremap <F4> :noh<CR>
+nnoremap <S-Up> :m .-2<CR>==
+nnoremap <S-Down> :m .+1<CR>==
+vnoremap <S-Up> :m '<-2<CR>gv=gv
+vnoremap <S-Down> :m '>+1<CR>gv=gv
+nnoremap <F5> :let &mouse = (&mouse ==# 'a') ? '' : 'a'<CR>
+
+set nocompatible
+filetype plugin indent on
+
+function! TabComplete()
+  if pumvisible()
+    return "\<C-n>"
+  elseif col('.') == 1 || getline('.')[col('.')-2] =~ '\s'
+    return "\<Tab>"
+  else
+    return "\<C-n>"
+  endif
+endfunction
+
+function! STabComplete()
+  if pumvisible()
+    return "\<C-p>"
+  else
+    return "\<Tab>"
+  endif
+endfunction
+
+inoremap <expr> <Tab> TabComplete()
+inoremap <expr> <S-Tab> STabComplete()
+
+set laststatus=2
+set noshowmode
+
+function! ModeCurrent()
+  let l:m = mode()
+  return l:m ==# 'n' ? ' NORMAL ' :
+       \ l:m ==# 'i' ? ' INSERT ' :
+       \ l:m ==# 'v' ? ' VISUAL ' :
+       \ l:m ==# 'V' ? ' V-LINE ' :
+       \ l:m ==# "\<C-v>" ? ' V-BLOCK ' :
+       \ l:m ==# 'c' ? ' COMMAND ' :
+       \ l:m ==# 't' ? ' TERMINAL ' : l:m
+endfunction
+
+set statusline=
+set statusline+=%#PmenuSel#
+set statusline+=%{ModeCurrent()}
+set statusline+=%#StatusLine#
+set statusline+=%F
+set statusline+=%=
+set statusline+=%y
+set statusline+=%{&filetype}
+set statusline+=%{&fileencoding?&fileencoding:&encoding}
+set statusline+=%{&fileformat}
+set statusline+=%l/%L
+set statusline+=%c%V
+set statusline+=%P
+
+highlight StatusLine cterm=bold ctermfg=white ctermbg=darkblue
+highlight StatusLineNC cterm=bold ctermfg=grey ctermbg=black
+highlight PmenuSel ctermfg=black ctermbg=yellow
